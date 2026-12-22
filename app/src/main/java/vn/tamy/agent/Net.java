@@ -1,0 +1,5 @@
+package vn.tamy.agent;
+class Net {
+static org.json.JSONObject request(String url,String token,org.json.JSONObject body)throws Exception{java.net.URL u=new java.net.URL(url);if(!"https".equals(u.getProtocol()))throw new Exception("HTTPS required");javax.net.ssl.HttpsURLConnection h=(javax.net.ssl.HttpsURLConnection)u.openConnection();h.setInstanceFollowRedirects(false);h.setConnectTimeout(12000);h.setReadTimeout(25000);try{if(token!=null&&!token.isEmpty())h.setRequestProperty("Authorization","Bearer "+token);if(body!=null){h.setRequestMethod("POST");h.setDoOutput(true);h.setRequestProperty("Content-Type","application/json");try(java.io.OutputStream out=h.getOutputStream()){out.write(body.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));}}if(h.getResponseCode()!=200)throw new Exception("HTTP "+h.getResponseCode());try(java.io.InputStream in=h.getInputStream();java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1){out.write(b,0,n);if(out.size()>2000000)throw new Exception("Response too large");}return new org.json.JSONObject(out.toString("UTF-8"));}}finally{h.disconnect();}}
+
+}
